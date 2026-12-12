@@ -1,0 +1,52 @@
+# Secretos y entornos
+.env
+.env.*
+!.env.example
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# AWS CDK
+cdk.out/
+cdk.context.json
+
+# Node / PHP
+node_modules/
+vendor/
+
+# Datos y volcados
+*.sql
+*.zip
+*.log
+
+# Editores / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Salidas locales de CDK
+cdk-outputs-*.json
+!plugin/citas-anticipo/assets/vendor/
+
+# Documentos internos y artefactos locales (no se publican)
+HANDOFF.md
+dist/
+*.wpress
+hakaton-handoff.zip
+scripts/wp-create-real-test-product.php
+
+# Scripts de prueba locales (no forman parte del producto)
+scripts/wp-create-real-test-product.php
+scripts/wp-make-pending-order.php
+scripts/wp-simulate-order.php
+scripts/wp-test-woocommerce.php
+scripts/wp-inspect.php

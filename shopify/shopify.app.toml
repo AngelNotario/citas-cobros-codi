@@ -1,0 +1,32 @@
+# Configuración de la app de Shopify "Cobros CoDi".
+# client_id lo pone la CLI al ligar la app: shopify app config link
+# El servidor (Lambdas en Python) lo despliega CDK: infra/stacks/shopify_stack.py
+
+client_id = "PENDIENTE"
+name = "Cobros CoDi"
+application_url = "https://jpo6hmxlf7.execute-api.us-east-1.amazonaws.com/dev/shopify/app"
+embedded = true
+
+[access_scopes]
+# read_orders: leer el pedido y su forma de pago; write_orders: marcarlo como pagado,
+# poner etiquetas y la clave de rastreo.
+scopes = "read_orders,write_orders"
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = ["https://jpo6hmxlf7.execute-api.us-east-1.amazonaws.com/dev/shopify/app"]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = ["orders/create", "app/uninstalled"]
+  uri = "https://jpo6hmxlf7.execute-api.us-east-1.amazonaws.com/dev/shopify/webhooks"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "https://jpo6hmxlf7.execute-api.us-east-1.amazonaws.com/dev/shopify/webhooks"
+
+[build]
+automatically_update_urls_on_dev = false
+include_config_on_deploy = true

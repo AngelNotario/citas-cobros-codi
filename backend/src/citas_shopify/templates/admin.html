@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="shopify-api-key" content="__CLIENT_ID__">
+<script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
+<title>Cobros CoDi</title>
+<style>__CSS__
+main{max-width:860px;margin:0 auto;padding:16px}
+.steps{counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;padding:0 0 12px 36px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+background:var(--ink);color:#fff;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.copy{flex:1;min-width:220px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+code{background:#f1f1f1;padding:1px 6px;border-radius:4px}
+</style></head>
+<body><main>
+<div class="card"><h1>Cobros CoDi sin comisión</h1>
+<p class="muted">Tus clientes pagan desde la app de su banco (QR, solicitud al celular o link de pago) y el pedido se marca como pagado solo.</p>
+<p>Estado: <span id="state" class="pill">Cargando…</span></p></div>
+
+<div class="card"><h2>Cómo activarlo</h2><ol class="steps">
+<li>En Shopify ve a <b>Configuración → Pagos → Métodos de pago manuales</b> y crea un método personalizado llamado
+<code id="gwName">CoDi</code>. Puedes poner en sus instrucciones: “Al terminar tu compra verás el botón para pagar con CoDi”.</li>
+<li>Pega abajo tu <b>llave de API de pey</b> (portal.pey.mx) y guarda.</li>
+<li>En el portal de pey registra este webhook y pega aquí el secreto que te da (empieza con <code>whsec_</code>):
+<div class="row" style="margin-top:6px"><input id="webhookUrl" class="copy" type="text" readonly>
+<button type="button" class="secondary" id="copyBtn">Copiar</button></div></li>
+<li>En <b>Configuración → Checkout → Personalizar</b>, agrega el bloque <b>“Pagar con CoDi”</b> en la página de
+<b>Gracias</b> y en la de <b>Estado del pedido</b>.</li>
+</ol></div>
+
+<form class="card" id="form"><h2>Ajustes</h2>
+<div id="msg"></div>
+<label for="peyApiKey">Llave de API de pey</label>
+<input id="peyApiKey" type="password" autocomplete="off" placeholder="Pega tu llave">
+<label for="peyWebhookSecret">Secreto del webhook de pey</label>
+<input id="peyWebhookSecret" type="password" autocomplete="off" placeholder="whsec_…">
+<label for="gatewayName">Nombre del método de pago manual en Shopify</label>
+<input id="gatewayName" type="text" maxlength="60">
+<label>Formas de pago CoDi</label>
+<div class="checks"><label><input type="checkbox" name="m" value="QR"> Código QR</label>
+<label><input type="checkbox" name="m" value="PUSH"> Solicitud a la app del banco (celular)</label>
+<label><input type="checkbox" name="m" value="LINK"> Link de pago</label></div>
+<label for="expiresMinutes">Tiempo para pagar (minutos, mínimo 6)</label>
+<input id="expiresMinutes" type="number" min="6" max="1440">
+<div class="checks"><label><input id="testMode" type="checkbox"> <span><b>Modo prueba:</b> no se mueve dinero y puedes simular pagos desde esta pantalla.</span></label></div>
+<p><button type="submit" id="saveBtn">Guardar</button></p></form>
+
+<div class="card"><h2>Pedidos recientes con CoDi</h2><div id="orders" class="muted">Todavía no hay pedidos.</div></div>
+</main>
+<script>
+const $=(id)=>document.getElementById(id);
+let data=null;
+async function api(path,opts={}){
+  const token=await shopify.idToken();
+  const res=await fetch(path,{...opts,headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,...(opts.headers||{})}});
+  const body=await res.json().catch(()=>({}));
+  if(!res.ok){throw new Error((body.error&&body.error.message)||('Error '+res.status));}
+  return body;
+}
+function show(msg,kind){$('msg').innerHTML=msg?'<div class="banner '+(kind||'')+'"></div>':'';if(msg){$('msg').firstChild.textContent=msg;}}
+function render(d){
+  data=d;const s=d.settings;
+  $('state').textContent=d.configured?(s.test_mode?'Listo · modo prueba':'Listo · cobros reales'):'Falta configurar';
+  $('state').className='pill '+(d.configured?(s.test_mode?'warn':'ok'):'bad');
+  $('webhookUrl').value=d.peyWebhookUrl;$('gatewayName').value=s.gateway_name;$('gwName').textContent=s.gateway_name;
+  $('expiresMinutes').value=s.expires_minutes;$('testMode').checked=s.test_mode;
+  $('peyApiKey').placeholder=d.hasPeyApiKey?'Guardada (escribe otra para cambiarla)':'Pega tu llave';
+  $('peyWebhookSecret').placeholder=d.hasPeyWebhookSecret?'Guardado (escribe otro para cambiarlo)':'whsec_…';
+  document.querySelectorAll('input[name=m]').forEach(c=>c.checked=s.methods.includes(c.value));
+  const o=d.recentOrders||[];
+  if(!o.length){$('orders').textContent='Todavía no hay pedidos.';return;}
+  const t=document.createElement('table');t.innerHTML='<tr><th>Pedido</th><th>Monto</th><th>Forma</th><th>Estado</th><th></th></tr>';
+  o.forEach(x=>{const r=t.insertRow();[x.order_name,'$'+x.amount,x.method,x.status+(x.livemode?'':' (prueba)')].forEach(v=>{r.insertCell().textContent=v;});
+    const c=r.insertCell();if(!x.livemode&&x.status==='PENDING'){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Simular pago';
+      b.onclick=async()=>{b.disabled=true;try{await api('api/orders/'+x.order_id+'/simulate',{method:'POST',body:'{}'});show('Pago simulado: el pedido '+x.order_name+' quedó pagado.','ok');render(await api('api/settings'));}catch(e){show(e.message,'bad');b.disabled=false;}};c.appendChild(b);}});
+  $('orders').innerHTML='';$('orders').appendChild(t);
+}
+$('copyBtn').onclick=()=>{navigator.clipboard.writeText($('webhookUrl').value);shopify.toast.show('URL copiada');};
+$('form').onsubmit=async(e)=>{e.preventDefault();$('saveBtn').disabled=true;show('');
+  try{const d=await api('api/settings',{method:'POST',body:JSON.stringify({
+    peyApiKey:$('peyApiKey').value,peyWebhookSecret:$('peyWebhookSecret').value,gatewayName:$('gatewayName').value,
+    methods:[...document.querySelectorAll('input[name=m]:checked')].map(c=>c.value),
+    expiresMinutes:Number($('expiresMinutes').value),testMode:$('testMode').checked})});
+    $('peyApiKey').value='';$('peyWebhookSecret').value='';render(d);shopify.toast.show('Ajustes guardados');
+  }catch(err){show(err.message,'bad');}finally{$('saveBtn').disabled=false;}};
+api('api/settings').then(render).catch(e=>show(e.message,'bad'));
+</script></body></html>

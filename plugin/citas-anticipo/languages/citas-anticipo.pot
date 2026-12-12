@@ -1,0 +1,676 @@
+# Copyright (C) 2026 Angel Notario
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-09T21:00:33+01:00\n"
+"Project-Id-Version: Citas con Anticipo (CoDi) 0.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/citas-anticipo\n"
+"X-Domain: citas-anticipo\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: citas-anticipo.php:3
+msgid "Citas con Anticipo (CoDi)"
+msgstr ""
+
+#. Description of the plugin
+#: citas-anticipo.php:4
+msgid "Cobros CoDi sin comisión para WordPress: citas con anticipo que se confirman solas y forma de pago CoDi para WooCommerce (QR o solicitud a la app bancaria)."
+msgstr ""
+
+#. Author of the plugin
+#: citas-anticipo.php:10
+msgid "Angel Notario"
+msgstr ""
+
+#: src/Admin/AdminPages.php:36
+#: src/Admin/AdminPages.php:37
+#: src/Admin/AdminPages.php:53
+msgid "Citas"
+msgstr ""
+
+#: src/Admin/AdminPages.php:38
+#: src/Admin/AdminPages.php:105
+msgid "Servicios"
+msgstr ""
+
+#: src/Admin/AdminPages.php:39
+msgid "Ajustes"
+msgstr ""
+
+#: src/Admin/AdminPages.php:56
+msgid "Falta conectar el servicio de cobros."
+msgstr ""
+
+#: src/Admin/AdminPages.php:57
+msgid "Ir a Ajustes"
+msgstr ""
+
+#: src/Admin/AdminPages.php:61
+msgid "Todas"
+msgstr ""
+
+#: src/Admin/AdminPages.php:68
+msgid "Fecha y hora"
+msgstr ""
+
+#: src/Admin/AdminPages.php:69
+#: src/Admin/AdminPages.php:109
+#: templates/booking-form.php:18
+msgid "Servicio"
+msgstr ""
+
+#: src/Admin/AdminPages.php:70
+msgid "Cliente"
+msgstr ""
+
+#: src/Admin/AdminPages.php:71
+#: src/Admin/AdminPages.php:112
+#: templates/booking-form.php:21
+msgid "Anticipo"
+msgstr ""
+
+#: src/Admin/AdminPages.php:72
+msgid "Estado"
+msgstr ""
+
+#: src/Admin/AdminPages.php:73
+msgid "Nota"
+msgstr ""
+
+#: src/Admin/AdminPages.php:77
+msgid "Todavía no hay citas."
+msgstr ""
+
+#: src/Admin/AdminPages.php:85
+msgid "celular"
+msgstr ""
+
+#: src/Admin/AdminPages.php:110
+msgid "Duración"
+msgstr ""
+
+#: src/Admin/AdminPages.php:111
+msgid "Precio"
+msgstr ""
+
+#: src/Admin/AdminPages.php:113
+#: src/Admin/AdminPages.php:145
+msgid "Activo"
+msgstr ""
+
+#: src/Admin/AdminPages.php:124
+msgid "Editar"
+msgstr ""
+
+#: src/Admin/AdminPages.php:130
+msgid "Editar servicio"
+msgstr ""
+
+#: src/Admin/AdminPages.php:130
+#: src/Admin/AdminPages.php:148
+msgid "Agregar servicio"
+msgstr ""
+
+#: src/Admin/AdminPages.php:136
+#: templates/booking-form.php:53
+msgid "Nombre"
+msgstr ""
+
+#: src/Admin/AdminPages.php:138
+msgid "Duración (minutos)"
+msgstr ""
+
+#: src/Admin/AdminPages.php:140
+msgid "Precio (MXN)"
+msgstr ""
+
+#: src/Admin/AdminPages.php:142
+msgid "Anticipo (MXN)"
+msgstr ""
+
+#: src/Admin/AdminPages.php:144
+msgid "Lo que el cliente paga por CoDi para confirmar la cita."
+msgstr ""
+
+#: src/Admin/AdminPages.php:146
+msgid "Se puede reservar"
+msgstr ""
+
+#: src/Admin/AdminPages.php:148
+msgid "Guardar cambios"
+msgstr ""
+
+#: src/Admin/AdminPages.php:169
+msgid "Nombre y anticipo son obligatorios."
+msgstr ""
+
+#: src/Admin/AdminPages.php:172
+msgid "Servicio guardado."
+msgstr ""
+
+#: src/Admin/AdminPages.php:182
+msgid "Ajustes de citas"
+msgstr ""
+
+#: src/Admin/AdminPages.php:188
+msgid "Conexión con el servicio de cobros"
+msgstr ""
+
+#: src/Admin/AdminPages.php:190
+msgid "URL del servicio"
+msgstr ""
+
+#: src/Admin/AdminPages.php:192
+msgid "Id del negocio"
+msgstr ""
+
+#: src/Admin/AdminPages.php:194
+msgid "Secreto del sitio"
+msgstr ""
+
+#: src/Admin/AdminPages.php:195
+msgid "Guardado (escribe uno nuevo para cambiarlo)"
+msgstr ""
+
+#: src/Admin/AdminPages.php:196
+msgid "URL de avisos de este sitio"
+msgstr ""
+
+#: src/Admin/AdminPages.php:198
+msgid "El servicio de cobros avisa aquí cuando una cita se paga o vence."
+msgstr ""
+
+#: src/Admin/AdminPages.php:201
+msgid "Reservas"
+msgstr ""
+
+#: src/Admin/AdminPages.php:203
+#: src/WooCommerce/CodiGateway.php:72
+msgid "Tiempo para pagar (minutos)"
+msgstr ""
+
+#: src/Admin/AdminPages.php:205
+msgid "Mínimo 6 minutos (límite de CoDi). Si no pagan, el horario se libera."
+msgstr ""
+
+#: src/Admin/AdminPages.php:206
+msgid "Horarios cada (minutos)"
+msgstr ""
+
+#: src/Admin/AdminPages.php:208
+msgid "Anticipación mínima (minutos)"
+msgstr ""
+
+#: src/Admin/AdminPages.php:210
+msgid "Días a futuro que se pueden reservar"
+msgstr ""
+
+#: src/Admin/AdminPages.php:212
+msgid "Formas de pago"
+msgstr ""
+
+#: src/Admin/AdminPages.php:214
+#: src/WooCommerce/CodiGateway.php:66
+msgid "Solicitud a la app del banco (celular)"
+msgstr ""
+
+#: src/Admin/AdminPages.php:215
+#: src/WooCommerce/CodiGateway.php:65
+#: src/WooCommerce/CodiGateway.php:116
+#: templates/booking-form.php:76
+msgid "Código QR"
+msgstr ""
+
+#: src/Admin/AdminPages.php:219
+msgid "Horario de atención"
+msgstr ""
+
+#: src/Admin/AdminPages.php:225
+msgid "Abierto"
+msgstr ""
+
+#: src/Admin/AdminPages.php:232
+msgid "Guardar ajustes"
+msgstr ""
+
+#: src/Admin/AdminPages.php:238
+msgid "Probar conexión"
+msgstr ""
+
+#: src/Admin/AdminPages.php:240
+msgid "Usa el shortcode [citas_anticipo] en cualquier página para mostrar el formulario de reserva."
+msgstr ""
+
+#: src/Admin/AdminPages.php:249
+msgid "Ajustes guardados."
+msgstr ""
+
+#: src/Admin/AdminPages.php:257
+msgid "Conexión correcta."
+msgstr ""
+
+#: src/Admin/AdminPages.php:260
+msgid "Conexión correcta: el servicio reconoció a este sitio."
+msgstr ""
+
+#: src/Admin/AdminPages.php:263
+msgid "El servicio rechazó la firma: revisa el id del negocio y el secreto."
+msgstr ""
+
+#. translators: %s: error message
+#: src/Admin/AdminPages.php:264
+#, php-format
+msgid "No se pudo conectar: %s"
+msgstr ""
+
+#: src/Admin/AdminPages.php:273
+msgid "No tienes permiso."
+msgstr ""
+
+#: src/Application/BookingService.php:66
+msgid "Método de pago no disponible."
+msgstr ""
+
+#: src/Application/BookingService.php:70
+msgid "Escribe tu nombre."
+msgstr ""
+
+#: src/Application/BookingService.php:75
+msgid "El celular debe tener 10 dígitos."
+msgstr ""
+
+#: src/Application/BookingService.php:82
+msgid "Horario inválido."
+msgstr ""
+
+#: src/Application/BookingService.php:96
+msgid "Ese horario ya no está disponible. Elige otro."
+msgstr ""
+
+#: src/Application/BookingService.php:139
+msgid "No pudimos generar el cobro del anticipo. Intenta de nuevo en unos minutos."
+msgstr ""
+
+#: src/Application/BookingService.php:248
+msgid "Servicio no disponible."
+msgstr ""
+
+#: src/Application/BookingService.php:251
+msgid "Este servicio no tiene anticipo configurado."
+msgstr ""
+
+#: src/Application/BookingService.php:261
+msgid "Fecha fuera del rango permitido."
+msgstr ""
+
+#: src/Domain/BookingStatus.php:58
+msgid "Esperando anticipo"
+msgstr ""
+
+#: src/Domain/BookingStatus.php:59
+msgid "Confirmada"
+msgstr ""
+
+#: src/Domain/BookingStatus.php:60
+msgid "Vencida"
+msgstr ""
+
+#: src/Domain/BookingStatus.php:61
+msgid "Cancelada"
+msgstr ""
+
+#: src/Domain/BookingStatus.php:62
+msgid "Revisar pago"
+msgstr ""
+
+#: src/Http/RestController.php:116
+msgid "Recarga la página e intenta de nuevo."
+msgstr ""
+
+#: src/Http/RestController.php:123
+msgid "Las reservas en línea no están disponibles por ahora."
+msgstr ""
+
+#: src/Http/RestController.php:128
+msgid "Demasiados intentos. Espera un momento."
+msgstr ""
+
+#: src/Http/RestController.php:155
+msgid "Cita no encontrada."
+msgstr ""
+
+#: src/Http/Shortcode.php:36
+msgid "Configura el plugin en Citas › Ajustes para activar las reservas."
+msgstr ""
+
+#: src/Infrastructure/BookingRepository.php:141
+msgid "El sistema está ocupado, intenta de nuevo."
+msgstr ""
+
+#: src/Infrastructure/EngineClient.php:61
+msgid "El plugin no está configurado."
+msgstr ""
+
+#: src/Infrastructure/EngineClient.php:90
+msgid "No se pudo conectar con el servicio de cobros."
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:29
+msgid "CoDi (pey)"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:30
+msgid "Cobros CoDi sin comisión: el cliente paga con QR o aprueba una solicitud en la app de su banco. El pedido se marca como pagado solo."
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:45
+msgid "Activar"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:47
+msgid "Aceptar pagos con CoDi"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:51
+msgid "Nombre que ve el cliente"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:53
+msgid "CoDi — paga desde la app de tu banco"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:56
+msgid "Descripción"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:58
+msgid "Sin comisiones. Escanea un QR o aprueba la solicitud que llega a tu app bancaria."
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:61
+msgid "Formas de pago CoDi"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:67
+#: src/WooCommerce/CodiGateway.php:114
+#: src/WooCommerce/Integration.php:110
+msgid "Link de pago (CoDi y otras formas de pago)"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:76
+msgid "Mínimo 6 minutos (límite de CoDi). Si no pagan a tiempo, el pedido se cancela."
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:79
+msgid "Modo prueba"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:81
+msgid "No mover dinero: generar cobros de prueba y permitir \"Simular pago\" desde el pedido"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:83
+msgid "Úsalo para probar tu tienda. Los QR de prueba no se pueden pagar."
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:112
+msgid "Solicitud a la app de mi banco"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:142
+msgid "Celular registrado en tu banco (solo para la solicitud)"
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:151
+#: src/WooCommerce/CodiGateway.php:168
+msgid "Escribe el celular de 10 dígitos registrado en tu banco."
+msgstr ""
+
+#. translators: %s: error
+#: src/WooCommerce/CodiGateway.php:174
+#, php-format
+msgid "No se pudo generar el cobro CoDi: %s"
+msgstr ""
+
+#. translators: %s: error
+#: src/WooCommerce/CodiGateway.php:175
+msgid "No pudimos generar el cobro CoDi. Intenta de nuevo en unos minutos o elige otra forma de pago."
+msgstr ""
+
+#: src/WooCommerce/CodiGateway.php:178
+msgid "Esperando el pago CoDi."
+msgstr ""
+
+#: src/WooCommerce/Integration.php:94
+msgid "Paga tu pedido con CoDi"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:96
+msgid "Modo prueba: este QR no se puede pagar. Usa \"Simular pago\" desde el pedido en el panel."
+msgstr ""
+
+#. translators: 1: número de pedido, 2: total
+#: src/WooCommerce/Integration.php:102
+#, php-format
+msgid "Pedido #%1$s · Total %2$s"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:108
+msgid "Código QR de pago CoDi"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:111
+msgid "Tiempo para pagar:"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:112
+msgid "Cuando pagues, esta página se actualiza sola."
+msgstr ""
+
+#: src/WooCommerce/Integration.php:138
+msgid "Pedido no encontrado."
+msgstr ""
+
+#: src/WooCommerce/Integration.php:150
+msgid "Simular pago CoDi (modo prueba)"
+msgstr ""
+
+#. translators: %s: error
+#: src/WooCommerce/Integration.php:159
+#, php-format
+msgid "No se pudo simular el pago: %s"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:170
+msgid "Folio CoDi"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:171
+msgid "Estado del cobro"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:172
+msgid "Clave de rastreo"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:173
+msgid "Modo"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:173
+msgid "Prueba"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:173
+msgid "Real"
+msgstr ""
+
+#: src/WooCommerce/Integration.php:175
+msgid "Pago CoDi"
+msgstr ""
+
+#. translators: 1: método, 2: id del cobro
+#: src/WooCommerce/OrderPayments.php:82
+#, php-format
+msgid "Cobro CoDi generado (%1$s). Folio: %2$s."
+msgstr ""
+
+#: src/WooCommerce/OrderPayments.php:85
+msgid "[MODO PRUEBA]"
+msgstr ""
+
+#: src/WooCommerce/OrderPayments.php:112
+msgid "solicitud al celular"
+msgstr ""
+
+#: src/WooCommerce/OrderPayments.php:114
+msgid "link de pago"
+msgstr ""
+
+#: src/WooCommerce/OrderPayments.php:137
+msgid "Solo se puede simular el pago de pedidos en modo prueba."
+msgstr ""
+
+#. translators: %s: clave de rastreo
+#: src/WooCommerce/OrderPayments.php:178
+#, php-format
+msgid "Pago CoDi confirmado por pey. Clave de rastreo: %s"
+msgstr ""
+
+#: src/WooCommerce/OrderPayments.php:186
+msgid "El tiempo para pagar con CoDi terminó."
+msgstr ""
+
+#: src/WooCommerce/OrderPayments.php:192
+msgid "El cobro CoDi se canceló."
+msgstr ""
+
+#: src/WooCommerce/OrderPayments.php:201
+msgid "Pago CoDi en revisión:"
+msgstr ""
+
+#. translators: %s total
+#: src/WooCommerce/OrderPayments.php:201
+#, php-format
+msgid "Total recibido: $%s."
+msgstr ""
+
+#: templates/booking-form.php:11
+msgid "Consultando…"
+msgstr ""
+
+#: templates/booking-form.php:12
+msgid "Sin horarios"
+msgstr ""
+
+#: templates/booking-form.php:13
+msgid "No se pudo consultar"
+msgstr ""
+
+#: templates/booking-form.php:14
+msgid "Escribe tu nombre completo (mínimo 2 caracteres)."
+msgstr ""
+
+#: templates/booking-form.php:15
+msgid "Escribe un celular de 10 dígitos."
+msgstr ""
+
+#: templates/booking-form.php:16
+msgid "Escribe un correo válido o deja este campo vacío."
+msgstr ""
+
+#: templates/booking-form.php:17
+msgid "Pasos de la reserva"
+msgstr ""
+
+#: templates/booking-form.php:19
+msgid "Horario"
+msgstr ""
+
+#: templates/booking-form.php:20
+#: templates/booking-form.php:49
+msgid "Tus datos"
+msgstr ""
+
+#: templates/booking-form.php:27
+msgid "¿Qué servicio necesitas?"
+msgstr ""
+
+#: templates/booking-form.php:29
+msgid "Cargando servicios…"
+msgstr ""
+
+#: templates/booking-form.php:34
+msgid "Elige día y hora"
+msgstr ""
+
+#: templates/booking-form.php:36
+msgid "← Semana anterior"
+msgstr ""
+
+#: templates/booking-form.php:37
+msgid "Semana siguiente →"
+msgstr ""
+
+#: templates/booking-form.php:41
+msgid "Día"
+msgstr ""
+
+#: templates/booking-form.php:45
+msgid "← Cambiar servicio"
+msgstr ""
+
+#: templates/booking-form.php:58
+msgid "Celular (10 dígitos)"
+msgstr ""
+
+#: templates/booking-form.php:63
+msgid "Correo (opcional)"
+msgstr ""
+
+#: templates/booking-form.php:68
+msgid "¿Cómo quieres pagar el anticipo?"
+msgstr ""
+
+#: templates/booking-form.php:71
+msgid "Solicitud a mi app del banco"
+msgstr ""
+
+#: templates/booking-form.php:72
+msgid "Te llega una notificación para aprobar el pago."
+msgstr ""
+
+#: templates/booking-form.php:77
+msgid "Lo escaneas con la app de tu banco."
+msgstr ""
+
+#: templates/booking-form.php:80
+msgid "Apartar y pagar anticipo"
+msgstr ""
+
+#: templates/booking-form.php:81
+msgid "← Cambiar horario"
+msgstr ""
+
+#: templates/booking-form.php:87
+msgid "Paga tu anticipo para confirmar"
+msgstr ""
+
+#: templates/booking-form.php:88
+msgid "Esperando pago"
+msgstr ""
+
+#: templates/booking-form.php:92
+msgid "Tu horario está apartado por"
+msgstr ""
+
+#: templates/booking-form.php:93
+msgid "En cuanto pagues, esta pantalla se actualiza sola."
+msgstr ""

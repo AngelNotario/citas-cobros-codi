@@ -1,0 +1,25 @@
+# Bloque "Pagar con CoDi" en la página de Gracias y en la de Estado del pedido.
+# BORRADOR: se valida con la plantilla que genera `shopify app generate extension`.
+api_version = "2026-04"
+
+[[extensions]]
+name = "Pagar con CoDi"
+handle = "pagar-con-codi"
+type = "ui_extension"
+
+  [[extensions.targeting]]
+  target = "purchase.thank-you.block.render"
+  module = "./src/ThankYou.jsx"
+
+  [[extensions.targeting]]
+  target = "customer-account.order-status.block.render"
+  module = "./src/OrderStatus.jsx"
+
+  # El conector guarda en el pedido el link de pago y, al pagarse, la clave de rastreo.
+  [[extensions.metafields]]
+  namespace = "codi"
+  key = "pay_url"
+
+  [[extensions.metafields]]
+  namespace = "codi"
+  key = "tracking_key"

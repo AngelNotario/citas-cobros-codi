@@ -1,0 +1,10 @@
+{
+  "name": "cobros-codi-shopify",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "deploy": "shopify app deploy",
+    "dev": "shopify app dev"
+  },
+  "workspaces": ["extensions/*"]
+}

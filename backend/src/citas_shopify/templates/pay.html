@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagar con CoDi</title>
+<style>__CSS__
+main{max-width:460px;margin:0 auto;padding:16px}
+.amount{font-size:2rem;font-weight:700;margin:4px 0}.methods{display:grid;gap:8px;margin:12px 0}
+.methods button{width:100%}.qr{background:#fff;padding:8px;border-radius:8px;margin:12px auto;max-width:280px}
+.qr svg{width:100%;height:auto;display:block}.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.center{text-align:center}footer{text-align:center;font-size:.8rem;color:var(--muted);margin:16px 0}
+</style></head>
+<body><main>
+<div class="card"><p class="muted" id="shop"></p><h1 id="order">Pagar con CoDi</h1>
+<div class="amount" id="amount"></div><p class="muted">Sin comisiones: pagas desde la app de tu banco.</p></div>
+<div class="card" id="box"><p class="muted">Cargando…</p></div>
+<footer>Pago seguro con CoDi® de Banxico, procesado por pey.</footer>
+</main>
+<script src="../static/qrcode.js"></script>
+<script>
+const TOKEN=__TOKEN__;let state=__STATE__;let poll=null,tick=null;
+const LABEL={QR:'Pagar con código QR',PUSH:'Recibir solicitud en mi app bancaria',LINK:'Pagar con link de pago'};
+const $=(id)=>document.getElementById(id);
+function el(tag,attrs,text){const e=document.createElement(tag);Object.assign(e,attrs||{});if(text!=null)e.textContent=text;return e;}
+async function call(path,opts){const r=await fetch(path,opts);const b=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error((b.error&&b.error.message)||'No se pudo completar. Intenta de nuevo.');return b;}
+function money(v){return v?Number(v).toLocaleString('es-MX',{style:'currency',currency:'MXN'}):'';}
+function render(s){
+  state=s;$('shop').textContent=s.shopName||'';$('order').textContent=s.orderName?('Pedido '+s.orderName):'Pagar con CoDi';
+  $('amount').textContent=money(s.amount);const box=$('box');box.innerHTML='';
+  if(s.testMode)box.appendChild(el('div',{className:'banner'},'Modo prueba: este cobro no mueve dinero.'));
+  const c=s.charge;
+  if(s.paid){stop();box.appendChild(el('div',{className:'banner ok'},'¡Pago recibido! Tu pedido ya está pagado.'));
+    if(c&&c.trackingKey)box.appendChild(el('p',{className:'muted'},'Clave de rastreo: '+c.trackingKey));return;}
+  if(s.problem){box.appendChild(el('div',{className:'banner '+(s.problemCode==='NOT_FOUND'?'':'bad')},s.problem));
+    if(s.problemCode==='NOT_FOUND')startPoll();else stop();return;}
+  if(c&&c.status==='NEEDS_REVIEW'){stop();box.appendChild(el('div',{className:'banner'},'Recibimos tu pago y la tienda lo está revisando.'));return;}
+  if(c&&c.status==='PENDING'){
+    if(c.method==='QR'&&c.qrString&&window.qrcode){const q=qrcode(0,'M');q.addData(c.qrString);q.make();
+      const d=el('div',{className:'qr'});d.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true});
+      box.appendChild(el('h2',{},'Escanea con la app de tu banco'));box.appendChild(d);}
+    if(c.method==='PUSH'){box.appendChild(el('h2',{},'Revisa la app de tu banco'));
+      box.appendChild(el('p',{},'Te enviamos una solicitud de pago. Ábrela en la app de tu banco y apruébala.'));}
+    if(c.method==='LINK'&&c.paymentUrl){box.appendChild(el('h2',{},'Abre el link para pagar'));
+      box.appendChild(el('p',{className:'center'})).appendChild(el('a',{className:'btn',href:c.paymentUrl,target:'_blank',rel:'noopener'},'Ir a pagar'));}
+    const t=el('p',{className:'center'},'Tiempo para pagar: ');t.appendChild(el('span',{className:'timer',id:'timer'},'--:--'));box.appendChild(t);
+    box.appendChild(el('p',{className:'muted center'},'Esta página se actualiza sola cuando se confirma el pago.'));
+    timer(new Date(c.expiresAt));startPoll();
+    box.appendChild(el('p',{className:'muted',style:'margin-top:16px'},'¿Prefieres otra forma de pago?'));
+    choices(box,c.method);return;}
+  if(c&&(c.status==='EXPIRED'||c.status==='CANCELED'))box.appendChild(el('div',{className:'banner'},'El tiempo para pagar terminó. Genera un pago nuevo:'));
+  else box.appendChild(el('h2',{},'¿Cómo quieres pagar?'));
+  stop();choices(box,null);
+}
+function choices(box,current){
+  const wrap=el('div',{className:'methods'});
+  (state.methods||[]).filter(m=>m!==current).forEach(m=>{
+    const b=el('button',{type:'button',className:current?'secondary':''},LABEL[m]||m);
+    b.onclick=()=>choose(m,b);wrap.appendChild(b);});
+  box.appendChild(wrap);
+}
+async function choose(method,btn,phone){
+  if(method==='PUSH'&&phone==null){
+    const f=el('form',{className:'card',style:'margin:8px 0 0;padding:12px'});
+    f.appendChild(el('label',{htmlFor:'phone'},'Celular registrado en tu banco'));
+    const i=el('input',{id:'phone',type:'tel',inputMode:'numeric',autocomplete:'tel-national',placeholder:'10 dígitos',required:true});
+    const go=el('button',{type:'submit',style:'margin-top:8px;width:100%'},'Enviar solicitud');
+    f.appendChild(i);f.appendChild(go);btn.replaceWith(f);i.focus();
+    f.onsubmit=(e)=>{e.preventDefault();choose('PUSH',go,i.value);};return;}
+  btn.disabled=true;
+  try{render(await call(TOKEN+'/charge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({method,phone})}));}
+  catch(e){alert(e.message);btn.disabled=false;}
+}
+function timer(deadline){clearInterval(tick);const f=()=>{const n=document.getElementById('timer');if(!n)return;
+  const s=Math.max(0,Math.floor((deadline-Date.now())/1000));const p=(x)=>String(x).padStart(2,'0');const h=Math.floor(s/3600);
+  n.textContent=(h?h+':':'')+p(Math.floor(s%3600/60))+':'+p(s%60);};f();tick=setInterval(f,1000);}
+function startPoll(){if(poll)return;poll=setInterval(async()=>{try{render(await call(TOKEN+'/state'));}catch(e){}},3000);}
+function stop(){clearInterval(poll);poll=null;clearInterval(tick);}
+render(state);
+</script></body></html>
