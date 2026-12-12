@@ -3,6 +3,13 @@
 Todos los cambios notables de este proyecto se documentan aquí.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [semántico](https://semver.org/lang/es/).
 
+## Sin publicar
+
+### Añadido
+- Documentación del repositorio: LICENSE (MIT), CONTRIBUTING, SECURITY, CODE_OF_CONDUCT y docs/ARQUITECTURA.md.
+- CI en GitHub Actions: pruebas y lint del backend, pruebas de infraestructura y PHPUnit del plugin.
+- Plantillas de issues y de pull request.
+
 ## [0.2.0] - 2026-12-09
 
 ### Añadido

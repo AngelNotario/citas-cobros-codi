@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidades de seguridad
+    url: https://github.com/AngelNotario/hakaton/security/advisories/new
+    about: Reporta fallas de seguridad en privado.

@@ -1,0 +1,28 @@
+name: Reportar un error
+description: Algo no funciona como debería
+labels: [bug]
+body:
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Qué pasó
+      description: Describe el error y qué esperabas que pasara.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo reproducirlo
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión del plugin o del motor
+      placeholder: "0.2.0"
+  - type: textarea
+    id: requestId
+    attributes:
+      label: requestId de pey (si aplica)
+      description: No pegues llaves ni datos personales.
